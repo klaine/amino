@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
     --gallery) GALLERY=1 ;;
     --midi) [ $# -ge 2 ] && [ -f "$2/index.html" ] || { echo "--midi needs a folder with index.html" >&2; exit 2; }
             MIDI=$2; shift ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift
