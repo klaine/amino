@@ -12,7 +12,7 @@ scripts/build.sh              # contract, native, UI and golden tests, then dsp.
 scripts/build.sh --gen        # run tools/gen/gen.py first (after changing params, presets or src/ UI files)
 scripts/build.sh --profile    # dsp.so with the read-only cpu_us key (render time, not for release)
 scripts/build_web.sh          # WebAssembly site in build/site (needs a --gen build first); also updates the local pages branch
-scripts/pages.sh [--push] [--gallery]  # build/amino.html as index.html (+ gallery/) on the `pages` branch
+scripts/pages.sh [--push] [--gallery] [--midi DIR]  # build/amino.html as index.html (+ gallery/, midi/, CNAME) on the `pages` branch
 scripts/deploy.sh [host]      # staged install on a Move; scripts/logs.sh follows the debug log
 python3 tools/remote_ui/dev_server.py   # Remote UI harness on http://localhost:7700, no Move needed
 ```
@@ -44,7 +44,9 @@ python3 tools/remote_ui/dev_server.py   # Remote UI harness on http://localhost:
   modules in this workspace.
 - GitHub Pages serves the `pages` branch, written by `scripts/pages.sh`: one parentless commit with
   `index.html` (from `build/amino.html`), `.nojekyll` and `gallery/` (carried over from the branch;
-  `--gallery` re-renders it with `tools/emulator/gallery.py --site`). `--push` force-pushes. Never
+  `--gallery` re-renders it with `tools/emulator/gallery.py --site`), plus `midi/` (midi-stash's loop
+  previews; `--midi DIR --push` replaces it) and `CNAME`, both kept from origin's branch. `--push`
+  force-pushes. Never
   commit to the branch by hand.
 - `../Original reference/` (outside this repo) is the original spec and preset set Amino was built
   from.
